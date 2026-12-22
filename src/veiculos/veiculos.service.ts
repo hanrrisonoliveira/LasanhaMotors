@@ -40,4 +40,10 @@ export class VeiculosService { //service é responsável por implementar a lógi
         this.estoque.push(carro);
         return carro;
     }
+
+    alterarPreco(id: number, novoPreco: number): Veiculo {
+        const veiculo = this.buscar(id);
+        veiculo.alterarPreco(novoPreco);
+        return veiculo;
+    }
 }
