@@ -1,5 +1,6 @@
-import { Controller, Get, Param, ParseIntPipe, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseIntPipe, Post } from '@nestjs/common';
 import { VeiculosService } from './veiculos.service.js';
+import { CriarCarroDto } from './dto/criar-carro.dto.js';
 
 @Controller('veiculos') //controller é responsável por receber as requisições HTTP e chamar o serviço correspondente
 export class VeiculosController {
@@ -19,6 +20,12 @@ export class VeiculosController {
     @Post(':id/venda')
     respondervenda(@Param('id', ParseIntPipe) id: number) {
         const veiculo = this.veiculosService.vender(id);
+        return veiculo.resumo();
+    }
+
+    @Post()
+    responderCadastro(@Body() dados: CriarCarroDto) {
+        const veiculo = this.veiculosService.cadastrarCarro(dados);
         return veiculo.resumo();
     }
 }
