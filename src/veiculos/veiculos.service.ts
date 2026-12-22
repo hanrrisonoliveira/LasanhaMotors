@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
 import { Veiculo } from './veiculo.js';
 import { Carro } from './carro.js';
 import { Moto } from './moto.js';
@@ -21,6 +21,15 @@ export class VeiculosService { //service é responsável por implementar a lógi
         if (!veiculo) {
             throw new NotFoundException(`Veículo com ID ${id} não encontrado.`);
         }
+        return veiculo;
+    }
+
+    vender (id: number): Veiculo {
+        const veiculo = this.buscar(id);
+        if (veiculo.vendido) {
+            throw new ConflictException(`Veículo com ID ${id} já foi vendido.`);
+        }
+        veiculo.vender();
         return veiculo;
     }
 }
