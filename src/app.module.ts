@@ -3,6 +3,7 @@ import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { VeiculosController } from './veiculos/veiculos.controller.js';
+import { VeiculosService } from './veiculos/veiculos.service.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -18,6 +19,6 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
   ],
   controllers: [AppController, VeiculosController],
-  providers: [AppService],
+  providers: [AppService, VeiculosService],
 })
 export class AppModule {}
