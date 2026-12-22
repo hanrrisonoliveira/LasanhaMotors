@@ -1,0 +1,22 @@
+### Vender a Yamaha
+POST http://localhost:3000/veiculos/2/venda
+
+### Ver a Yamaha
+GET http://localhost:3000/veiculos/2
+
+### Cadastrar um carro
+POST http://localhost:3000/veiculos
+Content-Type: application/json
+
+{
+  "marca": "Fiat",
+  "modelo": "Uno",
+  "preco": 18000,
+  "portas": 4
+}
+
+### Mudar o preço do Peugeot
+PATCH http://localhost:3000/veiculos/99/preco
+Content-Type: application/json
+
+{ "preco": 17500 }
