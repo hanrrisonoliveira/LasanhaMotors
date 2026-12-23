@@ -6,6 +6,8 @@ import { Carro } from './entity/carro.js';
 import { Moto } from './entity/moto.js';
 import { CriarCarroDto } from './dto/criar-carro.dto.js';
 import { CriarMotoDto } from './dto/criar-moto.dto.js';
+import { Caminhao } from './entity/caminhao.js';
+import { CriarCaminhaoDto } from './dto/criar-caminhao.dto.js';
 
 @Injectable()
 export class VeiculosService { //service é responsável por implementar a lógica de negócio da aplicação
@@ -43,6 +45,11 @@ export class VeiculosService { //service é responsável por implementar a lógi
     async cadastrarMoto(dados: CriarMotoDto): Promise<Veiculo> {
         const moto = new Moto(dados.marca, dados.modelo, dados.preco, dados.cilindradas);
         return this.repositorio.save(moto);
+    }
+
+    async cadastrarCaminhao(dados: CriarCaminhaoDto): Promise<Veiculo> {
+        const caminhao = new Caminhao(dados.marca, dados.modelo, dados.preco, dados.eixos);
+        return this.repositorio.save(caminhao);
     }
 
    async alterarPreco(id: number, novoPreco: number): Promise<Veiculo> {

@@ -5,7 +5,7 @@ POST http://localhost:3000/veiculos/2/venda
 GET http://localhost:3000/veiculos/2
 
 ### Cadastrar um carro
-POST http://localhost:3000/veiculos
+POST http://localhost:3000/veiculos/carros
 Content-Type: application/json
 
 {
@@ -20,11 +20,23 @@ POST http://localhost:3000/veiculos/motos
 Content-Type: application/json
 
 {
-  "marca": "Honda",
-  "modelo": "Pop 110",
-  "preco": 11997,
-  "cilindradas": 110
+  "marca": "Yamaha",
+  "modelo": "R1",
+  "preco": 27990,
+  "cilindradas": 1000
 }
+
+### Cadastrar um caminhão
+POST http://localhost:3000/veiculos/caminhoes
+Content-Type: application/json
+
+{
+  "marca": "Volvo",
+  "modelo": "FH2",
+  "preco": 2799000,
+  "eixos": 3
+}
+
 
 
 ### Mudar o preço do Peugeot
