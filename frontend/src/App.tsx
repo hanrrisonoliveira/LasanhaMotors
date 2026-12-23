@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import CartaoVeiculo from './CartaoVeiculo';
+import FormularioCarro from './FormularioCarro';
 
 type Veiculo = {
   id: number;
@@ -39,6 +40,7 @@ function App() {
   return (
     <main className="min-h-screen bg-gray-100 p-8">
       <h1 className="mb-6 text-3xl font-bold">{loja}</h1>
+      <FormularioCarro aoCadastrar={carregar} />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {veiculos.map((veiculo) => (
         <CartaoVeiculo
