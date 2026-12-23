@@ -7,6 +7,7 @@ type Veiculo = {
   modelo: string;
   preco: number;
   vendido: boolean;
+  revisao: number;
 }
 
 function App() {
@@ -47,6 +48,7 @@ function App() {
           preco={veiculo.preco}
           vendido={veiculo.vendido}
           aoVender={() => vender(veiculo.id)}
+          revisao={veiculo.revisao}
         />
       ))}
       </div>
