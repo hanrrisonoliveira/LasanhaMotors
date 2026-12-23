@@ -36,9 +36,9 @@ function App() {
   //, [] no final: só executa a ação uma vez, quando a tela é carregada
 
   return (
-    <main>
-      <h1>{loja}</h1>
-      <p>Carros, motos e caminhões</p>
+    <main className="min-h-screen bg-gray-100 p-8">
+      <h1 className="mb-6 text-3xl font-bold">{loja}</h1>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {veiculos.map((veiculo) => (
         <CartaoVeiculo
           key={veiculo.id}
@@ -49,6 +49,7 @@ function App() {
           aoVender={() => vender(veiculo.id)}
         />
       ))}
+      </div>
     </main>
   );
 }
