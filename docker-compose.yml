@@ -1,0 +1,14 @@
+services:
+  banco:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: lasanha
+      POSTGRES_PASSWORD: lasanha
+      POSTGRES_DB: lasanhamotors
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados:/var/lib/postgresql/data
+
+volumes:
+  dados:

@@ -1,49 +1,46 @@
 import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { Veiculo } from './entity/veiculo.js';
 import { Carro } from './entity/carro.js';
-import { Moto } from './entity/moto.js';
-import { Caminhao } from './entity/caminhao.js';
 import { CriarCarroDto } from './dto/criar-carro.dto.js';
 
 @Injectable()
 export class VeiculosService { //service é responsável por implementar a lógica de negócio da aplicação
-    private readonly estoque: Veiculo[] = [
-        new Carro(1, 'Peugeot', '206', 19990, 4),
-        new Moto(2, 'Yamaha', 'R3', 22990, 300),
-        new Caminhao(3,'Volvo', 'FH', 350000, 3)
-    ];
+    constructor(
+        @InjectRepository(Veiculo)
+        private readonly repositorio: Repository<Veiculo>,
+    ) {}
 
-    listar(): Veiculo[] {
-        return this.estoque;
+    async listar(): Promise<Veiculo[]> {
+        return this.repositorio.find({ order: { id: 'ASC' } });
     }
 
-    buscar(id: number): Veiculo {
-        const veiculo = this.estoque.find((v) => v.id === id);
+    async buscar(id: number): Promise<Veiculo>{
+        const veiculo = await this.repositorio.findOne({ where: { id } });
         if (!veiculo) {
             throw new NotFoundException(`Veículo com ID ${id} não encontrado.`);
         }
         return veiculo;
     }
 
-    vender (id: number): Veiculo {
-        const veiculo = this.buscar(id);
+    async vender (id: number): Promise<Veiculo> {
+        const veiculo = await this.buscar(id);
         if (veiculo.vendido) {
             throw new ConflictException(`Veículo com ID ${id} já foi vendido.`);
         }
         veiculo.vender();
-        return veiculo;
+        return this.repositorio.save(veiculo);
     }
 
-    cadastrarCarro(dados: CriarCarroDto): Veiculo {
-        const id = this.estoque.length + 1;
-        const carro = new Carro(id, dados.marca, dados.modelo, dados.preco, dados.portas);
-        this.estoque.push(carro);
-        return carro;
+   async cadastrarCarro(dados: CriarCarroDto): Promise<Veiculo> {
+        const carro = new Carro(dados.marca, dados.modelo, dados.preco, dados.portas);
+        return this.repositorio.save(carro);
     }
 
-    alterarPreco(id: number, novoPreco: number): Veiculo {
-        const veiculo = this.buscar(id);
+   async alterarPreco(id: number, novoPreco: number): Promise<Veiculo> {
+        const veiculo = await this.buscar(id);
         veiculo.alterarPreco(novoPreco);
-        return veiculo;
+        return this.repositorio.save(veiculo);
     }
 }

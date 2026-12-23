@@ -8,32 +8,33 @@ export class VeiculosController {
     constructor (private readonly veiculosService: VeiculosService) {}
 
     @Get()
-    listar() {
-        return this.veiculosService.listar().map((v) => v.resumo());
+    async listar() {
+        const veiculos = await this.veiculosService.listar();
+        return veiculos.map((v) => v.resumo());
     }
 
     @Get(':id')
-    buscar(@Param('id', ParseIntPipe) id: number) {
-        const veiculo = this.veiculosService.buscar(id);
+    async buscar(@Param('id', ParseIntPipe) id: number) {
+        const veiculo = await this.veiculosService.buscar(id);
         return veiculo.resumo();
     }
 
     @Post(':id/venda')
-    respondervenda(@Param('id', ParseIntPipe) id: number) {
-        const veiculo = this.veiculosService.vender(id);
+    async respondervenda(@Param('id', ParseIntPipe) id: number) {
+        const veiculo = await this.veiculosService.vender(id);
         return veiculo.resumo();
     }
 
     @Post()
-    responderCadastro(@Body() dados: CriarCarroDto) {
-        const veiculo = this.veiculosService.cadastrarCarro(dados);
+    async responderCadastro(@Body() dados: CriarCarroDto) {
+        const veiculo = await this.veiculosService.cadastrarCarro(dados);
         return veiculo.resumo();
     }
 
     @Patch(':id/preco')
-    responderAlteracaoPreco(@Param('id', ParseIntPipe) id: number,
+    async responderAlteracaoPreco(@Param('id', ParseIntPipe) id: number,
     @Body() dados: AlterarPrecoDto) {
-        const veiculo = this.veiculosService.alterarPreco(id, dados.preco);
+        const veiculo = await this.veiculosService.alterarPreco(id, dados.preco);
         return veiculo.resumo();
     }
 }

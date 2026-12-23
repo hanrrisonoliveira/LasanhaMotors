@@ -1,12 +1,24 @@
+import { Column, Entity, PrimaryGeneratedColumn, TableInheritance } from 'typeorm';
+
+@Entity('veiculos') //tabela do banco de dados
+@TableInheritance({ column: { type: 'varchar', name: 'tipo' } }) //As classes filhas dividem a mesma tabela, e a coluna tipo diz qual é qual (carro, moto, caminhão, etc)
 export abstract class Veiculo { //classe
+  @PrimaryGeneratedColumn() //o id é gerado automaticamente pelo banco de dados
   readonly id: number;
+
+  @Column() //coluna do banco de dados
   readonly marca: string; 
+
+  @Column()
   readonly modelo: string;
+
+  @Column({ name: 'preco', type: 'float'})
   private _preco: number; ; //só a própria classe pode acessar essa propriedade
+
+  @Column({ name: 'vendido', type: 'boolean'})
   private _vendido = false; //só a própria classe pode acessar essa propriedade
 
-  constructor(id: number, marca: string, modelo: string, preco: number) { //toda vez que instanciamos a classe, o construtor é chamado
-    this.id = id;
+  constructor(marca: string, modelo: string, preco: number) { //toda vez que instanciamos a classe, o construtor é chamado
     this.marca = marca;
     this.modelo = modelo;
     this.validarPreco(preco);

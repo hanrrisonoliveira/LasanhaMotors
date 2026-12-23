@@ -16,7 +16,7 @@ Content-Type: application/json
 }
 
 ### Mudar o preço do Peugeot
-PATCH http://localhost:3000/veiculos/99/preco
+PATCH http://localhost:3000/veiculos/6/preco
 Content-Type: application/json
 
 { "preco": 17500 }
