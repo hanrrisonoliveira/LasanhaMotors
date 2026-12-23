@@ -15,6 +15,18 @@ Content-Type: application/json
   "portas": 4
 }
 
+### Cadastrar uma moto
+POST http://localhost:3000/veiculos/motos
+Content-Type: application/json
+
+{
+  "marca": "Honda",
+  "modelo": "Pop 110",
+  "preco": 11997,
+  "cilindradas": 110
+}
+
+
 ### Mudar o preço do Peugeot
 PATCH http://localhost:3000/veiculos/6/preco
 Content-Type: application/json

@@ -3,7 +3,9 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Veiculo } from './entity/veiculo.js';
 import { Carro } from './entity/carro.js';
+import { Moto } from './entity/moto.js';
 import { CriarCarroDto } from './dto/criar-carro.dto.js';
+import { CriarMotoDto } from './dto/criar-moto.dto.js';
 
 @Injectable()
 export class VeiculosService { //service é responsável por implementar a lógica de negócio da aplicação
@@ -36,6 +38,11 @@ export class VeiculosService { //service é responsável por implementar a lógi
    async cadastrarCarro(dados: CriarCarroDto): Promise<Veiculo> {
         const carro = new Carro(dados.marca, dados.modelo, dados.preco, dados.portas);
         return this.repositorio.save(carro);
+    }
+
+    async cadastrarMoto(dados: CriarMotoDto): Promise<Veiculo> {
+        const moto = new Moto(dados.marca, dados.modelo, dados.preco, dados.cilindradas);
+        return this.repositorio.save(moto);
     }
 
    async alterarPreco(id: number, novoPreco: number): Promise<Veiculo> {

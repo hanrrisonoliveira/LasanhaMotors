@@ -2,6 +2,7 @@ import { Body, Controller, Get, Param, ParseIntPipe, Post, Patch } from '@nestjs
 import { VeiculosService } from './veiculos.service.js';
 import { CriarCarroDto } from './dto/criar-carro.dto.js';
 import { AlterarPrecoDto } from './dto/alterar-preco.dto.js';
+import { CriarMotoDto } from './dto/criar-moto.dto.js';
 
 @Controller('veiculos') //controller é responsável por receber as requisições HTTP e chamar o serviço correspondente
 export class VeiculosController {
@@ -28,6 +29,12 @@ export class VeiculosController {
     @Post()
     async responderCadastro(@Body() dados: CriarCarroDto) {
         const veiculo = await this.veiculosService.cadastrarCarro(dados);
+        return veiculo.resumo();
+    }
+
+    @Post('motos')
+    async responderCadastroMoto(@Body() dados: CriarMotoDto) {
+        const veiculo = await this.veiculosService.cadastrarMoto(dados);
         return veiculo.resumo();
     }
 
