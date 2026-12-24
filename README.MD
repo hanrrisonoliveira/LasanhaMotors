@@ -16,6 +16,7 @@ Loja de veículos full stack, feita para praticar orientação a objetos com Nes
 - **Back-end:** NestJS, TypeScript, TypeORM
 - **Banco de dados:** PostgreSQL, com Docker
 - **Front-end:** React, Vite, Tailwind CSS
+- **Testes:** Vitest
 
 ## Orientação a objetos no projeto
 
@@ -49,7 +50,15 @@ npm run dev
 
 Abra http://localhost:5173.
 
+O banco começa vazio: cadastre o primeiro veículo pelo formulário.
+
+## Testes
+
+```bash
+cd backend
+npm test
+```
+
 ## Próximos passos
 
-- Testes automáticos
 - Login para a equipe da loja
