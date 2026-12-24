@@ -9,18 +9,20 @@ import { Veiculo } from './veiculos/entity/veiculo.js';
 import { Carro } from './veiculos/entity/carro.js';
 import { Moto } from './veiculos/entity/moto.js';
 import { Caminhao } from './veiculos/entity/caminhao.js';
+import { ConfigModule } from '@nestjs/config';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
+    ConfigModule.forRoot({ envFilePath: '../.env' }),
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: 'localhost',
       port: 5432,
-      username: 'lasanha',
-      password: 'lasanha',
-      database: 'lasanhamotors',
+      username: process.env.DB_USER,
+      password: process.env.DB_PASSWORD,
+      database: process.env.DB_NAME,
       autoLoadEntities: true, // encontra sozinho as classes que registrarmos como tabelas.
       synchronize: true, // cria e ajusta as tabelas a partir das suas classes. 
       // Não se usa em site publicado, porque pode apagar dados ao mudar uma coluna.

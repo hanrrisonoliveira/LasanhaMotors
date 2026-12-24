@@ -6,7 +6,7 @@ type Props = {
 
 const estiloCampo = 'mt-1 w-full rounded-md border border-gray-400 px-3 py-2';
 
-function FormularioCarro({ aoCadastrar }: Props) {
+function FormularioVeiculo({ aoCadastrar }: Props) {
   const [tipo, setTipo] = useState('carros');
   const [marca, setMarca] = useState('');
   const [preco, setPreco] = useState('');
@@ -121,4 +121,4 @@ function FormularioCarro({ aoCadastrar }: Props) {
   );
 }
 
-export default FormularioCarro;
+export default FormularioVeiculo;
